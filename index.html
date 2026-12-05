@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+ <script>
+  Object.defineProperty(window, 'devicePixelRatio', { get: function() { return 1; } });
+  const origGetContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(type, attrs) {
+    const ctx = origGetContext.apply(this, arguments);
+    if (ctx && type === '2d') {
+      Object.defineProperty(ctx, 'shadowBlur', { set: function() {}, get: function() { return 0; } });
+    }
+    return ctx;
+  };
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>My Ideal Soccer • 4K Edition 2026/27 — V6.00 Fire TV Responsivo</title>
